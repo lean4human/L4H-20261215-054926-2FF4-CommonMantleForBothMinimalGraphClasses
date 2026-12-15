@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f2f352405565dcfee310098b91df79a2f15a390bbd53af2d4f0cb18381ca82d5",
-      "source": {
-        "revision": "f6bef3973f2b17d9cb6ca750d29b3c399199731f",
-        "path": "README.md",
-        "sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 15, Core and mantle construction",
-        "prior_credit": "Dubin and Peled use the construction in Section 5 following Gruda and Peled."
-      },
       "reading": {
         "en": {
           "statement": "Membership is equivalent to starting with a clique on $d+1$ vertices or a larger graph of the chosen class with minimum degree at least $d+1$, then attaching each new vertex to exactly $d$ earlier vertices. The $(d+1)$-core is empty for the clique seed and equals the seed otherwise. On fixed seed labels every permitted replacement, even across classes, admits the same mantle.",
@@ -36,7 +23,44 @@
           "title": "两类极小图的共同外层构造",
           "value": "这说明外层边的选择与核内边无关。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A simplex has empty core and requires no new vertices.",
+        "correspondence": {
+          "conclusion": "Membership is equivalent to starting with a clique on $d+1$ vertices or a larger graph of the chosen class with minimum degree at least $d+1$, then attaching each new vertex to exactly $d$ earlier vertices. The $(d+1)$-core is empty for the clique seed and equals the seed otherwise. On fixed seed labels every permitted replacement, even across classes, admits the same mantle.",
+          "correspondence": "The permutation orders outside vertices. Every seed vertex counts as earlier. The union of all subsets with the degree property is the core. Agreement on every outside adjacency preserves the mantle.",
+          "definitions": "Fix $d\\ge2$ and $n\\ge d+1$. Consider simple graphs with $dn-\\binom{d+1}2$ edges that either have generic rigidity rank equal to the edge count in dimension $d$, or admit completion by successively adding edges that create a new $K_{d+2}$. Work separately in each class.",
+          "hypotheses": "Each class uses its own seed and the same attachment rule.",
+          "reviewer": "site-review-n-7JfdxH9a7zXyw0Qys1DuDmK3zElaaN9aj2dcyWPNo",
+          "scope": "p. 15, Core and mantle construction",
+          "source_statement": "1. Choose a subset C ⊆[n] of size k, where d+ 1 ≤k≤n.\n2. Core: If k= d+ 1, take G[C] = KC. Otherwise, take G[C] to be a minimally\nKr-weakly saturated (respectively, minimally d-rigid) graph with minimum degree\nat least d+ 1.\n3. Mantle: Add the remaining n−k vertices one at a time, joining each new vertex\nto exactly d of the vertices already present.\nIf k > d+ 1, then G[C] is precisely the (d+ 1)-core of G, whereas the case k= d+ 1\ncorresponds to an empty (d+ 1)-core. In both cases, G[C] has k vertices and dk−\n$\\binom{d+1}{2}$\nedges. The two classes of graphs differ only in the choice of the core: for a fixed vertex\nset C, the possible mantles are independent of the choice of G[C]."
+        },
+        "dependencies": "Finite vertex permutations, induced graphs, graph closure and generic rank.",
+        "domains": "Labelled simple graphs of order at least the simplex size.",
+        "evidence": {
+          "audit_sha256": "d6d8c98875802bf250df516fb18696420111c20a1f48e0442bfda3e268c55889",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d401043a5feecc82268eb2c96289237883053cda1820ba136bc6ec7719093a27"
+        },
+        "nonvacuity": "Repeatedly attach a vertex to one fixed facet of a simplex.",
+        "preparer": "site-publication-f6bef3973f2b17d9cb6ca750d29b3c399199731f",
+        "reviewer": "site-review-n-7JfdxH9a7zXyw0Qys1DuDmK3zElaaN9aj2dcyWPNo",
+        "source_sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db",
+        "target_digest": "f2f352405565dcfee310098b91df79a2f15a390bbd53af2d4f0cb18381ca82d5"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 15, Core and mantle construction",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled use the construction in Section 5 following Gruda and Peled.",
+        "revision": "f6bef3973f2b17d9cb6ca750d29b3c399199731f",
+        "sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db"
+      },
+      "state": "ready",
+      "target_digest": "f2f352405565dcfee310098b91df79a2f15a390bbd53af2d4f0cb18381ca82d5"
     }
   }
 }
