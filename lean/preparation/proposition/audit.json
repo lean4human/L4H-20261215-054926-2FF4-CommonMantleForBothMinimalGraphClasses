@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the seed is a simplex the core is empty. When the mantle is empty a larger admissible seed is the whole core and needs no deletion.",
+      "clause": "coremantle",
+      "conclusion": "The target states both directions of the construction, identifies the actual core, and permits seed replacement on fixed labels with all exterior edges unchanged.",
+      "definitions": "A seed uses either a clique of order d plus one or an eligible larger induced core. A mantle is an order with exactly d earlier neighbours per added vertex.",
+      "dependencies": "Degree d deletion and extension preserve both classes. The last vertex in any nonempty subset of the mantle has at most d earlier neighbours within that subset plus the seed.",
+      "hypotheses": "The graph class uses the exact edge count and either weak saturation or generic full row rank. The larger seed has minimum internal degree at least d plus one.",
+      "nonvacuity": "A simplex followed by one extra vertex attached to d simplex vertices is an explicit admissible construction in either class.",
+      "quantifiers": "The proposition ranges over each dimension and admissible labelled order, both choices of the graph class, and any permitted seed replacement.",
+      "scope_and_credit": "Dubin and Peled give the two-class construction and seed independence on page fifteen, with enumeration background from Gruda and Peled.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d401043a5feecc82268eb2c96289237883053cda1820ba136bc6ec7719093a27",
+  "repository": "lean4human/L4H-20261215-054926-2FF4-CommonMantleForBothMinimalGraphClasses",
+  "reviewer_operation": "site-review-n-7JfdxH9a7zXyw0Qys1DuDmK3zElaaN9aj2dcyWPNo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proposition ranges over each dimension and admissible labelled order, both choices of the graph class, and any permitted seed replacement. The target states both directions of the construction, identifies the actual core, and permits seed replacement on fixed labels with all exterior edges unchanged. Degree d deletion and extension preserve both classes. The last vertex in any nonempty subset of the mantle has at most d earlier neighbours within that subset plus the seed. Dubin and Peled give the two-class construction and seed independence on page fifteen, with enumeration background from Gruda and Peled.",
+  "source_digest": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db",
+  "target_id": "proposition"
+}

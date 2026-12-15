@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "1. Choose a subset C ⊆[n] of size k, where d+ 1 ≤k≤n.\n2. Core: If k= d+ 1, take G[C] = KC. Otherwise, take G[C] to be a minimally\nKr-weakly saturated (respectively, minimally d-rigid) graph with minimum degree\nat least d+ 1.\n3. Mantle: Add the remaining n−k vertices one at a time, joining each new vertex\nto exactly d of the vertices already present.\nIf k > d+ 1, then G[C] is precisely the (d+ 1)-core of G, whereas the case k= d+ 1\ncorresponds to an empty (d+ 1)-core. In both cases, G[C] has k vertices and dk−\n$\\binom{d+1}{2}$\nedges. The two classes of graphs differ only in the choice of the core: for a fixed vertex\nset C, the possible mantles are independent of the choice of G[C].",
+      "id": "coremantle",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+1 ≤ n → ∀ weak : Bool, ∀ G : SimpleGraph (Fin n),\n    (graphClass d weak G ↔ ∃ C, seed d weak G C ∧ mantle d G C) ∧\n    ∀ C, seed d weak G C → mantle d G C →\n      actualCore d G = (if C.card = d+1 then ∅ else (C : Set (Fin n))) ∧\n      ∀ w : Bool, ∀ H : SimpleGraph (Fin n), seed d w H C →\n        (∀ i ∉ C, ∀ j, G.Adj i j ↔ H.Adj i j) →\n        mantle d H C ∧ graphClass d w H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f6bef3973f2b17d9cb6ca750d29b3c399199731f",
+  "reading": {
+    "en": {
+      "contribution": "The construction gives the shared extension rule and identifies the surviving core.",
+      "credit": "Dubin and Peled use the construction in Section 5 following Gruda and Peled.",
+      "motivation": "This explains why the choice of the outer edges is independent of the internal core edges.",
+      "statement": "Membership is equivalent to starting with a clique on $d+1$ vertices or a larger graph of the chosen class with minimum degree at least $d+1$, then attaching each new vertex to exactly $d$ earlier vertices. The $(d+1)$-core is empty for the clique seed and equals the seed otherwise. On fixed seed labels every permitted replacement, even across classes, admits the same mantle.",
+      "title": "Common mantle construction for two classes of minimal graphs"
+    },
+    "zh": {
+      "contribution": "构造确定了两类图共同的扩张规则及最终留下的核。",
+      "credit": "Dubin 和 Peled 在第五节沿用 Gruda 和 Peled 的构造。",
+      "motivation": "这说明外层边的选择与核内边无关。",
+      "statement": "属于指定图类等价于从 $d+1$ 阶团或最小度至少为 $d+1$ 的更大同类图出发，每次将新顶点恰连到 $d$ 个已有顶点。以团起步时 $(d+1)$ 核为空，否则核恰是初始图。固定初始顶点集后，可以换成任一类合格初始图而保持外层边不变。",
+      "title": "两类极小图的共同外层构造"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF4-CommonMantleForBothMinimalGraphClasses",
+  "review_scope": {
+    "boundary_cases": "A simplex has empty core and requires no new vertices.",
+    "correspondence": {
+      "conclusion": "Membership is equivalent to starting with a clique on $d+1$ vertices or a larger graph of the chosen class with minimum degree at least $d+1$, then attaching each new vertex to exactly $d$ earlier vertices. The $(d+1)$-core is empty for the clique seed and equals the seed otherwise. On fixed seed labels every permitted replacement, even across classes, admits the same mantle.",
+      "correspondence": "The permutation orders outside vertices. Every seed vertex counts as earlier. The union of all subsets with the degree property is the core. Agreement on every outside adjacency preserves the mantle.",
+      "definitions": "Fix $d\\ge2$ and $n\\ge d+1$. Consider simple graphs with $dn-\\binom{d+1}2$ edges that either have generic rigidity rank equal to the edge count in dimension $d$, or admit completion by successively adding edges that create a new $K_{d+2}$. Work separately in each class.",
+      "hypotheses": "Each class uses its own seed and the same attachment rule.",
+      "reviewer": "site-review-n-7JfdxH9a7zXyw0Qys1DuDmK3zElaaN9aj2dcyWPNo",
+      "scope": "p. 15, Core and mantle construction",
+      "source_statement": "1. Choose a subset C ⊆[n] of size k, where d+ 1 ≤k≤n.\n2. Core: If k= d+ 1, take G[C] = KC. Otherwise, take G[C] to be a minimally\nKr-weakly saturated (respectively, minimally d-rigid) graph with minimum degree\nat least d+ 1.\n3. Mantle: Add the remaining n−k vertices one at a time, joining each new vertex\nto exactly d of the vertices already present.\nIf k > d+ 1, then G[C] is precisely the (d+ 1)-core of G, whereas the case k= d+ 1\ncorresponds to an empty (d+ 1)-core. In both cases, G[C] has k vertices and dk−\n$\\binom{d+1}{2}$\nedges. The two classes of graphs differ only in the choice of the core: for a fixed vertex\nset C, the possible mantles are independent of the choice of G[C]."
+    },
+    "dependencies": "Finite vertex permutations, induced graphs, graph closure and generic rank.",
+    "domains": "Labelled simple graphs of order at least the simplex size.",
+    "nonvacuity": "Repeatedly attach a vertex to one fixed facet of a simplex.",
+    "preparer": "site-publication-f6bef3973f2b17d9cb6ca750d29b3c399199731f",
+    "reviewer": "site-review-n-7JfdxH9a7zXyw0Qys1DuDmK3zElaaN9aj2dcyWPNo",
+    "source_sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db",
+    "target_digest": "f2f352405565dcfee310098b91df79a2f15a390bbd53af2d4f0cb18381ca82d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 15, Core and mantle construction",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled use the construction in Section 5 following Gruda and Peled.",
+    "revision": "f6bef3973f2b17d9cb6ca750d29b3c399199731f",
+    "sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db"
+  },
+  "source_digest": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db",
+  "sources": {
+    "README.md": {
+      "sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef minRigidGraphs (d n : ℕ) : Set (SimpleGraph (Fin n)) :=\n  {G | G.edgeSet.ncard = d * n - Nat.choose (d + 1) 2 ∧\n    ∀ p : Fin n → Fin d → ℝ,\n      AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2) → rankRigid G p}\n\ndef graphClass {n : ℕ} (d : ℕ) (weak : Bool) (G : SimpleGraph (Fin n)) : Prop :=\n  if weak then\n    G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 ∧\n    Relation.ReflTransGen (completesClique d) G ⊤\n  else G ∈ minRigidGraphs d n\n\ndef seed {n : ℕ} (d : ℕ) (weak : Bool) (G : SimpleGraph (Fin n))\n    (C : Finset (Fin n)) : Prop :=\n  (C.card = d+1 ∧ ∀ i ∈ C, ∀ j ∈ C, i ≠ j → G.Adj i j) ∨\n  (d+1 < C.card ∧ graphClass d weak (G.comap (C.orderEmbOfFin rfl)) ∧\n    ∀ i ∈ C, d+1 ≤ (G.neighborSet i ∩ (C : Set (Fin n))).ncard)\n\ndef mantle {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) (C : Finset (Fin n)) : Prop :=\n  ∃ t : Fin n ≃ Fin n, ∀ i ∉ C,\n    ({j | G.Adj i j ∧ (j ∈ C ∨ t j < t i)} : Set (Fin n)).ncard = d\n\ndef actualCore {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Set (Fin n) :=\n  {v | ∃ S : Set (Fin n), v ∈ S ∧ ∀ i ∈ S, d+1 ≤ (G.neighborSet i ∩ S).ncard}\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+1 ≤ n → ∀ weak : Bool, ∀ G : SimpleGraph (Fin n),\n    (graphClass d weak G ↔ ∃ C, seed d weak G C ∧ mantle d G C) ∧\n    ∀ C, seed d weak G C → mantle d G C →\n      actualCore d G = (if C.card = d+1 then ∅ else (C : Set (Fin n))) ∧\n      ∀ w : Bool, ∀ H : SimpleGraph (Fin n), seed d w H C →\n        (∀ i ∉ C, ∀ j, G.Adj i j ↔ H.Adj i j) →\n        mantle d H C ∧ graphClass d w H",
+    "state": "preparing",
+    "target_digest": "f2f352405565dcfee310098b91df79a2f15a390bbd53af2d4f0cb18381ca82d5"
+  },
+  "target_id": "proposition"
+}
