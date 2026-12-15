@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF4-CommonMantleForBothMinimalGraphClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "f2f352405565dcfee310098b91df79a2f15a390bbd53af2d4f0cb18381ca82d5",
+      "source": {
+        "revision": "f6bef3973f2b17d9cb6ca750d29b3c399199731f",
+        "path": "README.md",
+        "sha256": "003d0c4ce501cbb28ec2a1a08ddfe1bcecdfb81c5c345f9befc2c5a99000e8db",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 15, Core and mantle construction",
+        "prior_credit": "Dubin and Peled use the construction in Section 5 following Gruda and Peled."
+      },
+      "reading": {
+        "en": {
+          "statement": "Membership is equivalent to starting with a clique on $d+1$ vertices or a larger graph of the chosen class with minimum degree at least $d+1$, then attaching each new vertex to exactly $d$ earlier vertices. The $(d+1)$-core is empty for the clique seed and equals the seed otherwise. On fixed seed labels every permitted replacement, even across classes, admits the same mantle.",
+          "title": "Common mantle construction for two classes of minimal graphs",
+          "value": "This explains why the choice of the outer edges is independent of the internal core edges."
+        },
+        "zh": {
+          "statement": "属于指定图类等价于从 $d+1$ 阶团或最小度至少为 $d+1$ 的更大同类图出发，每次将新顶点恰连到 $d$ 个已有顶点。以团起步时 $(d+1)$ 核为空，否则核恰是初始图。固定初始顶点集后，可以换成任一类合格初始图而保持外层边不变。",
+          "title": "两类极小图的共同外层构造",
+          "value": "这说明外层边的选择与核内边无关。"
+        }
+      }
+    }
+  }
 }
